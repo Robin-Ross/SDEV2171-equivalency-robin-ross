@@ -1,0 +1,203 @@
+{
+  "users": [
+    {
+      "id": "user_seed_001",
+      "name": "Front Desk",
+      "email": "librarian@example.com",
+      "passwordHash": "$2b$10$GVInFO08JqfkxiqvlsCpfe/KVApLud1JvtpUoLi18B1ix9Ng/Xmke",
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "user_seed_002",
+      "name": "Branch Two",
+      "email": "branch2@example.com",
+      "passwordHash": "$2b$10$GVInFO08JqfkxiqvlsCpfe/KVApLud1JvtpUoLi18B1ix9Ng/Xmke",
+      "createdAt": "2026-12-01T09:05:00.000Z"
+    }
+  ],
+  "entries": [
+    {
+      "id": 101,
+      "userId": "user_seed_001",
+      "date": "2026-12-01",
+      "title": "Pride and Prejudice",
+      "category": "Fiction",
+      "value": 0,
+      "rating": 4,
+      "notes": "",
+      "details": {
+        "callNumber": "FIC AUS"
+      }
+    },
+    {
+      "id": 102,
+      "userId": "user_seed_001",
+      "date": "2026-12-01",
+      "title": "The Secret Garden",
+      "category": "Children's",
+      "value": 0.75,
+      "rating": 3,
+      "notes": "Crayon on the inside cover",
+      "details": {
+        "callNumber": "J FIC BUR"
+      }
+    },
+    {
+      "id": 103,
+      "userId": "user_seed_001",
+      "date": "2026-12-02",
+      "title": "Frankenstein",
+      "category": "Fiction",
+      "value": 0,
+      "rating": 5,
+      "notes": "",
+      "details": {
+        "callNumber": "FIC SHE"
+      }
+    },
+    {
+      "id": 104,
+      "userId": "user_seed_001",
+      "date": "2026-12-02",
+      "title": "Prairie Gardener Quarterly, Fall 2026",
+      "category": "Periodicals",
+      "value": 0,
+      "rating": 4,
+      "notes": "",
+      "details": {
+        "callNumber": "PER PRA"
+      }
+    },
+    {
+      "id": 105,
+      "userId": "user_seed_001",
+      "date": "2026-12-03",
+      "title": "Concise Atlas of Canada",
+      "category": "Reference",
+      "value": 4.5,
+      "rating": 2,
+      "notes": "Spine cracked, two map pages loose",
+      "details": {
+        "callNumber": "REF 912.71 CON"
+      }
+    },
+    {
+      "id": 106,
+      "userId": "user_seed_001",
+      "date": "2026-12-03",
+      "title": "Little Women",
+      "category": "Fiction",
+      "value": 1.25,
+      "rating": 4,
+      "notes": "",
+      "details": {
+        "callNumber": "FIC ALC"
+      }
+    },
+    {
+      "id": 107,
+      "userId": "user_seed_001",
+      "date": "2026-12-04",
+      "title": "Birds of the Northern Plains",
+      "category": "Non-fiction",
+      "value": 0,
+      "rating": 5,
+      "notes": "",
+      "details": {
+        "callNumber": "598.0978 BIR"
+      }
+    },
+    {
+      "id": 108,
+      "userId": "user_seed_001",
+      "date": "2026-12-04",
+      "title": "The Wind in the Willows",
+      "category": "Children's",
+      "value": 0,
+      "rating": 1,
+      "notes": "Water damage, pages stuck together",
+      "details": {
+        "callNumber": "J FIC GRA"
+      }
+    },
+    {
+      "id": 109,
+      "userId": "user_seed_001",
+      "date": "2026-12-05",
+      "title": "A Short History of Bookbinding",
+      "category": "Non-fiction",
+      "value": 2,
+      "rating": 3,
+      "notes": "Dust jacket torn at the top edge",
+      "details": {
+        "callNumber": "686.3 SHO"
+      }
+    },
+    {
+      "id": 110,
+      "userId": "user_seed_001",
+      "date": "2026-12-08",
+      "title": "Moby-Dick",
+      "category": "Fiction",
+      "value": 0,
+      "rating": 3,
+      "notes": "Pencil notes in the margins",
+      "details": {
+        "callNumber": "FIC MEL"
+      }
+    },
+    {
+      "id": 111,
+      "userId": "user_seed_001",
+      "date": "2026-12-08",
+      "title": "Home Canning for Beginners",
+      "category": "Non-fiction",
+      "value": 0,
+      "rating": 4,
+      "notes": "",
+      "details": {
+        "callNumber": "641.42 HOM"
+      }
+    },
+    {
+      "id": 112,
+      "userId": "user_seed_001",
+      "date": "2026-12-09",
+      "title": "Anne of Green Gables",
+      "category": "Fiction",
+      "value": 0,
+      "rating": 4,
+      "notes": "",
+      "details": {
+        "callNumber": "FIC MON"
+      }
+    },
+    {
+      "id": 113,
+      "userId": "user_seed_001",
+      "date": "2026-12-09",
+      "title": "Archival Care for Family Photographs",
+      "category": "Non-fiction",
+      "value": 3,
+      "rating": 2,
+      "notes": "Coffee ring on the back cover",
+      "details": {
+        "callNumber": "771.46 ARC"
+      }
+    },
+    {
+      "id": 114,
+      "userId": "user_seed_001",
+      "date": "2026-12-10",
+      "title": "Prairie Gardener Quarterly, Winter 2026",
+      "category": "Periodicals",
+      "value": 0,
+      "rating": 5,
+      "notes": "",
+      "details": {
+        "callNumber": "PER PRA"
+      }
+    }
+  ],
+  "sample-entries": []
+}

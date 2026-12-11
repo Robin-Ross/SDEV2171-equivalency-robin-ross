@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Returns Desk",
+    "slug": "returns-desk",
+    "scheme": "returnsdesk",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#f3f1ea"
+    },
+    "android": {
+      "package": "ca.nait.sdev2171.returnsdesk"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Allow $(PRODUCT_NAME) to use your camera to photograph the condition of returned books.",
+          "microphonePermission": false
+        }
+      ]
+    ]
+  }
+}

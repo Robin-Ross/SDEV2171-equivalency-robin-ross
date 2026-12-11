@@ -1,0 +1,5 @@
+node_modules/
+.env
+npm-debug.log*
+# Your local data. It's created from src/data/seed.json the first time the server starts.
+src/data/db.json
