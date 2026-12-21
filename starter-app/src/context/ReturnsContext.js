@@ -56,7 +56,7 @@ export function ReturnsProvider({ children }) {
   //     librarian signing in gets their own returns. When token is null (nobody is signed in),
   //     don't send a request.
   useEffect(() => {
-    if (token) fetchReturns(token);
+    if (token) loadRecords();
   }, [token]);
 
   async function addReturn(bookReturn) {
