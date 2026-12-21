@@ -38,11 +38,15 @@ export function mostCommonCollection(records) {
 // 2.1 The sum of every record's `lateFee`. 0 for an empty array.
 //     averageCondition above is a good example to start from.
 export function totalLateFees(records) {
-  return 0;
+  if (records.length == 0) return 0;
+  const totalFees = records.reduce((sum, record) => sum + record.fee, 0);
+  return totalFees / records.length;
 }
 
 // 2.2 How many records have a `condition` of REPAIR_THRESHOLD or lower. 0 for an empty array.
 //     You can do this with .reduce(), or with .filter() and .length. Either is fine.
 export function countNeedingRepair(records) {
-  return 0;
+  if (records.length == 0) return 0;
+  const totalWithinThresh = records.filter((record) => record.condition <= REPAIR_THRESHOLD);
+  return totalWithinThresh.length;
 }
