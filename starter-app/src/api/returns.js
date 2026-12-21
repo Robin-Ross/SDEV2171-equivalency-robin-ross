@@ -67,5 +67,5 @@ export async function createReturn(token, bookReturn) {
     body: toBackendRecord(bookReturn),
     token,
   });
-  return toBookReturn(record)
+  return { message, return: toBookReturn(record) };
 }

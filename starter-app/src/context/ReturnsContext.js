@@ -67,9 +67,14 @@ export function ReturnsProvider({ children }) {
     //   - don't call loadRecords: the point is that every screen updates without fetching again
     //   - if createReturn throws, let the error reach the form (the form shows its message).
     //     Done for you, to use in a catch block: if (error.status === 401) signOut(); then throw error;
-    //
-    // Delete the line below once you've written it.
-    throw new Error('addReturn is not written yet (step 3.3)');
+    try {
+      const response = await createReturn(bookReturn);
+      setRecords((currentRecords) => [...currentRecords, response.return]);
+      return response.return
+    } catch (error) {
+      if (error.status === 401) signOut(); 
+      throw error;
+    }
   }
 
   const value = { records, isLoading, errorMessage, loadRecords, addReturn };
