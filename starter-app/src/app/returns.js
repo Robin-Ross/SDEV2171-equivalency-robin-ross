@@ -24,7 +24,7 @@ export default function ReturnsScreen() {
               <LoadingCard message="Loading returns..." />
             ) : errorMessage !== '' ? (
               <ErrorCard message={errorMessage} onRetry={loadRecords} />
-            ) : records.length() == 0 ? (
+            ) : records.length == 0 ? (
               <EmptyCard title="No returns yet." message="Books you check in will appear here." />
             ) : (
               <FlatList
