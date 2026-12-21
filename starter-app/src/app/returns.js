@@ -20,12 +20,20 @@ export default function ReturnsScreen() {
   // app/desk-summary.js already does this for loading and errors. Use it as your example.
   return (
     <View style={[screenStyles.screen, styles.container]}>
-      <FlatList
-        data={records}
-        keyExtractor={(item) => String(item.id)}
-        renderItem={({ item }) => <ReturnCard bookReturn={item} />}
-        contentContainerStyle={styles.listContent}
-      />
+      {isLoading ? (
+              <LoadingCard message="Loading returns..." />
+            ) : errorMessage !== '' ? (
+              <ErrorCard message={errorMessage} onRetry={loadRecords} />
+            ) : records.length() == 0 ? (
+              <EmptyCard title="No returns yet." message="Books you check in will appear here." />
+            ) : (
+              <FlatList
+                data={records}
+                keyExtractor={(item) => String(item.id)}
+                renderItem={({ item }) => <ReturnCard bookReturn={item} />}
+                contentContainerStyle={styles.listContent}
+              />
+            )}
     </View>
   );
 }

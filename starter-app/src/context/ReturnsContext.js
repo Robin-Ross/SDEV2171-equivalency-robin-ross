@@ -19,15 +19,29 @@ export function ReturnsProvider({ children }) {
   const { token, signOut } = useAuth();
   const [records, setRecords] = useState([]);
   // 1.1 Nothing has loaded yet when the app opens. What should isLoading start as?
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
 
   async function loadRecords() {
     // 1.2 Fetch the signed-in librarian's returns with fetchReturns(token), and keep them in state:
     //   - before the request: isLoading becomes true, and errorMessage is cleared
+    setIsLoading(true);
+    setErrorMessage("");
     //   - when it works: store the returns in `records`
+    try {
+      const result = await fetchReturns(token);
+      setRecords(result);
     //   - when it fails: store error.message in `errorMessage`
+    } catch (error) {
+      if (error.status === 401) {
+        signOut();
+        return;
+      }
+      setErrorMessage(error.message);
     //   - either way, when it's finished: isLoading becomes false
+    } finally {
+      setIsLoading(false);
+    };
     //
     // Done for you, to paste into your catch block before you set errorMessage: an expired token
     // signs the user out, which sends them back to Sign In.
@@ -41,6 +55,9 @@ export function ReturnsProvider({ children }) {
   // 1.3 Call loadRecords in a useEffect that runs whenever `token` changes, so a different
   //     librarian signing in gets their own returns. When token is null (nobody is signed in),
   //     don't send a request.
+  useEffect(() => {
+    if (token) fetchReturns(token);
+  }, [token]);
 
   async function addReturn(bookReturn) {
     // 3.3 Send the new return to the backend with createReturn(token, bookReturn), then:
