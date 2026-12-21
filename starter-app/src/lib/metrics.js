@@ -39,8 +39,8 @@ export function mostCommonCollection(records) {
 //     averageCondition above is a good example to start from.
 export function totalLateFees(records) {
   if (records.length == 0) return 0;
-  const totalFees = records.reduce((sum, record) => sum + record.fee, 0);
-  return totalFees / records.length;
+  const totalFees = records.reduce((sum, record) => sum + record.lateFee, 0);
+  return totalFees;
 }
 
 // 2.2 How many records have a `condition` of REPAIR_THRESHOLD or lower. 0 for an empty array.
