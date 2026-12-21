@@ -46,11 +46,22 @@ export function validateReturn(draft) {
   // 3.1 Add the other three rules, each with its own message on `errors`:
   //   title      required. Trim it, so '   ' doesn't count as a title.
   //              errors.title = "Enter the book's title."
+
+  // I wasn't sure if the draft.title would evaluate to falsy after being trimmed, so I included the second failsafe just in case. -R
+  if (!draft.title || draft.title.trim() === "") {
+    errors.title = "Enter the book's title.";
+  }
   //   lateFee    required, must be a number, and can't be negative. The field holds text, so
   //              turn it into a number with Number() and check the result (Number('abc') is NaN).
   //              errors.lateFee = 'Enter a late fee of 0 or more.'
+  if (!draft.lateFee || isNaN(Number(draft.lateFee)) || Number(draft.lateFee) < 0) {
+    errors.lateFee = "Enter a late fee of 0 or more.";
+  }
   //   condition  required: it's '' until the user chooses one.
   //              errors.condition = 'Choose a condition.'
+  if (!draft.condition) {
+    errors.condition = "Choose a condition.";
+  }
   //   notes      optional, so there's no rule for it.
 
   return errors;
