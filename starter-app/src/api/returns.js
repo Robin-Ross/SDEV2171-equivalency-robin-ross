@@ -61,8 +61,11 @@ export async function fetchReturns(token) {
 //     The server responds with { message, record }: resolve with toBookReturn(record).
 //     fetchReturns above and login() in api/auth.js show how apiRequest takes a method, a body
 //     and a token.
-//
-//     Delete the line below once you've written it.
 export async function createReturn(token, bookReturn) {
-  throw new Error('createReturn is not written yet (step 3.2)');
+  const { message, record } = await apiRequest(`/entries${query}`, {
+    method: "POST",
+    body: toBackendRecord(bookReturn),
+    token,
+  });
+  return toBookReturn(record)
 }
