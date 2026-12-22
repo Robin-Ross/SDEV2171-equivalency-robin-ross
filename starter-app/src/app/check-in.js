@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 // 4.1 Import ConditionPhoto from '../components/ConditionPhoto'.
 import { ChoiceChips, FormField } from '../components/FormFields';
+import ConditionPhoto from "../components/ConditionPhoto";
 import { useReturns } from '../context/ReturnsContext';
 import { colors, screenStyles } from '../lib/theme';
 import { todayDate, validateReturn } from '../lib/validation';
@@ -12,6 +13,7 @@ import { todayDate, validateReturn } from '../lib/validation';
 
 const COLLECTIONS = ['Fiction', 'Non-fiction', "Children's", 'Reference', 'Periodicals'];
 const CONDITIONS = [1, 2, 3, 4, 5];
+const TEST_PHOTO = { uri: 'https://picsum.photos/seed/book/800/600', takenAt: new Date().toISOString() }
 
 export default function CheckInScreen() {
   // The form's draft values. Text fields hold exactly what was typed.
@@ -24,6 +26,7 @@ export default function CheckInScreen() {
 
   // 4.1 Keep the condition photo in state here, starting as null, the same way as the fields above.
   //     A photo looks like { uri, takenAt }.
+  const [photo, setPhoto] = useState(null);
 
   // One message per invalid field, e.g. { title: "Enter the book's title." }. Empty when nothing is wrong.
   const [errors, setErrors] = useState({});
@@ -45,6 +48,8 @@ export default function CheckInScreen() {
     setIsSaving(true);
 
     try {
+      const dynamicDetails = (photo) ? { conditionPhoto: photo }
+                                     : {};
       const record = await addReturn({
         date: date.trim(),
         title: title.trim(),
@@ -54,6 +59,7 @@ export default function CheckInScreen() {
         notes: notes.trim(),
         // 4.3 Send the photo with the return, inside `details`, as details: { conditionPhoto: ... }.
         //     Only include it when there is a photo. With no photo, send an empty object: details: {}
+        details: dynamicDetails,
       });
       setSavedReturn(record);
     } catch (error) {
@@ -72,6 +78,7 @@ export default function CheckInScreen() {
     setNotes('');
     // 4.3 Clear the photo too, so the next book starts without one. (When saving fails, the code
     //     above returns before this, so the photo is kept, like the other fields.)
+    setPhoto(null);
   }
 
   return (
@@ -134,6 +141,10 @@ export default function CheckInScreen() {
       />
 
       {/* 4.1 Render <ConditionPhoto /> here, passing it the photo and the function that changes it. */}
+      <ConditionPhoto
+        value={photo}
+        onChange={setPhoto}
+      />
 
       {saveError !== '' && (
         <View style={styles.errorBox}>
