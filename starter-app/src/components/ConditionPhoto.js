@@ -32,14 +32,14 @@ export default function ConditionPhoto({ photo, onChange }) {
 
     // 4.2 Ask for camera permission with ImagePicker.requestCameraPermissionsAsync(). It resolves
     //     with an object whose `granted` field says whether the app can use the camera.
-    if (permission === "can-ask") {
+    if (permission.canAskAgain || !permission) {
       await requestPermission();
+    };
     //     - Not granted: show a message with setErrorMessage, saying the photo needs camera access
     //       and that the book can still be checked in without one. Then stop.
-      if (!permission.granted) {
-        setErrorMessage("Setting a condition photo requires camera access. Books can still be checked in without an image.");
-        return;
-      };
+    if (!permission.granted) {
+      setErrorMessage("Setting a condition photo requires camera access. Books can still be checked in without an image.");
+      return;
     };
     //     - Granted: open the camera with
     //         ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 0.7 })
