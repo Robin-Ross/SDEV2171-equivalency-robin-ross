@@ -19,6 +19,7 @@ function formatTime(isoString) {
 
 export default function ConditionPhoto({ photo, onChange }) {
   const [errorMessage, setErrorMessage] = useState('');
+  const [permission, requestPermission] = ImagePicker.useCameraPermissions();
 
   async function takePhoto() {
     setErrorMessage('');
@@ -31,18 +32,36 @@ export default function ConditionPhoto({ photo, onChange }) {
 
     // 4.2 Ask for camera permission with ImagePicker.requestCameraPermissionsAsync(). It resolves
     //     with an object whose `granted` field says whether the app can use the camera.
+    if (permission === "can-ask") {
+      await requestPermission();
     //     - Not granted: show a message with setErrorMessage, saying the photo needs camera access
     //       and that the book can still be checked in without one. Then stop.
+      if (!permission.granted) {
+        setErrorMessage("Setting a condition photo requires camera access. Books can still be checked in without an image.");
+        return;
+      };
+    };
     //     - Granted: open the camera with
     //         ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 0.7 })
+    try {
+      const result = await ImagePicker.launchCameraAsync({ mediaTypes: ["images"], quality: 0.7 });
     //       It resolves with { canceled, assets }. When `canceled` is false, the photo is
     //       assets[0].uri. Call onChange with the result object:
     //         { uri: <the photo's uri>, takenAt: new Date().toISOString() }
+    if (!result.canceled) {
+      onChange({
+        uri: result.assets[0].uri,
+        takenAt: new Date().toISOString(),
+      });
+    };
     //       When `canceled` is true, the user closed the camera without a photo. That isn't an
     //       error: do nothing, so any photo that was already there stays.
     //     - Wrap the camera call in try/catch. If it throws (for example, an emulator with no
     //       camera), show `The camera couldn't open: ${error.message}` with setErrorMessage.
     //
+    } catch (error) {
+      setErrorMessage(`The camera couldn't open: ${error.message}`);
+    };
     //     Lesson 19 (06 - hardware/ex01 - camera intro, part 1) builds almost exactly this.
   }
 

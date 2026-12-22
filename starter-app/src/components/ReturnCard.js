@@ -33,6 +33,13 @@ export default function ReturnCard({ bookReturn }) {
           ready) and when it was taken, inside a <View style={styles.photoRow}>. Returns without a
           photo, like all the sample ones, should look the same as they do now.
           new Date(isoString).toLocaleString() turns takenAt into a readable date and time. */}
+      {details.conditionPhoto && <View style={styles.photoRow}>
+          <Image style={styles.thumbnail}
+                 source={{ uri: details.conditionPhoto.uri, }} />
+          <Text>Condition photo taken: {
+            new Date(details.conditionPhoto.takenAt).toLocaleString()}
+          </Text>
+        </View>}
     </View>
   );
 }
